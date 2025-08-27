@@ -1,0 +1,16 @@
+.container {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 91.875rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -1,0 +1,141 @@
+@use "../../components/variables.scss" as *;
+
+@use "../mixins.scss" as *;
+.navbar {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &__right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    @include media-breakpoint(768px) {
+      gap: 1.5rem;
+    }
+
+    @include media-breakpoint(992px) {
+      gap: 2rem;
+    }
+
+    @include media-breakpoint(1200px) {
+      gap: 5rem;
+    }
+  }
+
+  &__links {
+    position: absolute;
+    z-index: var(--z-navbar);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    gap: 1.5rem;
+    background-color: var(--mobile-menu-background);
+    padding: 7.5rem 1rem;
+    list-style-type: none;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+    transition: all 0.3s ease-in-out;
+
+    @include media-breakpoint(768px) {
+      opacity: 1;
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      height: auto;
+      background: none;
+      padding: 0;
+      transform: translateY(0);
+      pointer-events: auto;
+      gap: 0.5rem;
+    }
+
+    @include media-breakpoint(1200px) {
+      gap: 1.5rem;
+    }
+  }
+
+  &__item {
+    &--switcher {
+      @include media-breakpoint(576px) {
+        width: 50%;
+      }
+
+      @include media-breakpoint(768px) {
+        display: none;
+      }
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: var(--text-primary-color);
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+    transition: all 0.5s ease-in-out;
+    padding: 0.5rem;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--iconsColor);
+    }
+
+    @include media-breakpoint(768px) {
+      font-size: 0.875rem;
+    }
+    @include media-breakpoint(1200px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  //for mobile hamburger menu
+  &__links.visible {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    height: 100vh;
+    transform: translateY(0);
+    @include media-breakpoint(768px) {
+      display: none;
+    }
+  }
+
+  &__switchers {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 53%;
+    gap: 1rem;
+
+    @include media-breakpoint(768px) {
+      gap: 2rem;
+    }
+  }
+
+  &__lang {
+    display: none;
+    @include media-breakpoint(768px) {
+      display: block;
+    }
+  }
+
+  &__logo {
+    cursor: pointer;
+    display: block;
+    width: 3rem;
+    height: 3rem;
+
+    @include media-breakpoint(992px) {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+}
